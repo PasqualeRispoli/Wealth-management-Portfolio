@@ -1,12 +1,12 @@
-# Portafoglio pensionistico a tre asset
+# Three-Asset Retirement Portfolio
 
-Il [notebook stable](retirement_portfolio_skfolio_vine_stable.ipynb) studia quanto si riesca a mantenere un portafoglio vicino ai pesi desiderati usando solo nuovi versamenti, senza vendere. Confronta 20 allocazioni sui dati storici e sugli stessi scenari simulati.
+How closely can a portfolio track its target weights using only new contributions, without selling any holdings? The [Jupyter notebook](retirement_portfolio_skfolio_v1.0.0.ipynb) compares 20 allocations using historical data and the same set of simulated scenarios.
 
-## Avvio in VS Code
+## Getting started in VS Code
 
-Se hai già configurato `myvenv`, apri il notebook e usa **Seleziona kernel** in alto a destra. Scegli **Python 3.12 (retirement-skfolio)** oppure l'interprete `myvenv\Scripts\python.exe` della cartella del progetto. Il Python 3.12 globale può avere librerie diverse.
+If you already have `myvenv` set up, open the notebook and click **Select Kernel** in the upper-right corner. Choose **Python 3.12 (retirement-skfolio)** or select `myvenv\Scripts\python.exe` in the project folder. Your system-wide Python 3.12 installation may have different packages.
 
-Per una nuova installazione su Windows servono Python 3.12 e le estensioni Python e Jupyter di VS Code. Esegui questi comandi in PowerShell dalla cartella del progetto.
+For a fresh installation on Windows, install Python 3.12 and the Python and Jupyter extensions for VS Code. Then run the following commands in PowerShell from the project folder.
 
 ```powershell
 py -3.12 -m venv myvenv
@@ -14,41 +14,45 @@ py -3.12 -m venv myvenv
 .\myvenv\Scripts\python.exe -m ipykernel install --user --name retirement-skfolio --display-name "Python 3.12 (retirement-skfolio)"
 ```
 
-Il file `requirements.txt` contiene solo parte delle dipendenze. Il comando sopra include anche le librerie per dati, grafici e ottimizzazione.
+The [requirements.txt](requirements.txt) file lists only some of the dependencies. The installation command above also includes the packages needed to download data, create charts and optimise portfolios.
 
-Seleziona il kernel, riavvialo e scegli **Esegui tutto**. Nella sezione 1 verifica che il percorso stampato dopo `Python:` punti a `myvenv`. Il download dei prezzi da Yahoo Finance richiede una connessione Internet. Una nuova esecuzione può sovrascrivere i risultati precedenti.
+Select the kernel, restart it and click **Run All**. In Section 1, check that the path printed after `Python:` points to `myvenv`. Downloading prices from Yahoo Finance requires an internet connection. Running the notebook again may overwrite previous results.
 
-## Parametri iniziali
+## Default portfolio and contributions
 
-La sezione 2 del notebook definisce gli strumenti e i parametri del piano.
+Section 2 of the notebook defines the instruments and plan parameters.
 
-| Componente | Ticker Yahoo Finance | Peso iniziale |
+| Asset | Yahoo Finance ticker | Initial weight |
 |---|---|---:|
-| Azioni globali | `IUSQ.DE` | 65% |
-| Obbligazioni globali con copertura in euro | `EUNA.DE` | 25% |
-| Oro fisico | `EGLN.L` | 10% |
+| Global equities | `IUSQ.DE` | 65% |
+| Global bonds hedged to EUR | `EUNA.DE` | 25% |
+| Physical gold | `EGLN.L` | 10% |
 
-Il piano parte da **30.000 €** e aggiunge **600 € ogni trimestre**. A ogni versamento l'algoritmo calcola gli acquisti che avvicinano il portafoglio ai pesi obiettivo. Il notebook confronta questa regola con acquisti in proporzione ai pesi iniziali e con altre frequenze di versamento, mantenendo fisso il totale annuo di 2.400 €.
+The plan starts with **€30,000** and adds **€600 each quarter**. Each time a contribution arrives, the algorithm calculates which purchases will bring the portfolio closer to its target weights.
 
-## Dove trovare i risultati
+The notebook compares this approach with splitting each contribution in proportion to the initial weights. It also tests different contribution frequencies while keeping total annual contributions fixed at €2,400.
 
-Il notebook salva le tabelle e i grafici in `output_portfolio/`. Per una prima lettura, apri `primary_decision_table.csv` e confronta la ricchezza finale mediana, il quinto percentile e la perdita massima storica.
+## Where to find the results
 
-| File o cartella | Contenuto |
+The notebook saves tables and charts in [output_portfolio/](output_portfolio/). Start with [primary_decision_table.csv](output_portfolio/primary_decision_table.csv) to compare the median and 5th percentile of simulated terminal wealth with each allocation’s historical maximum drawdown.
+
+| File or folder | Contents |
 |---|---|
-| `primary_65_25_10_*.csv` | Evoluzione del capitale, pesi e acquisti del portafoglio di riferimento |
-| `historical_allocation_grid.csv` | Risultati storici delle allocazioni alternative |
-| `vine_future_allocation_grid.csv` | Distribuzione del capitale finale su 2.000 percorsi simulati a 30 anni |
-| `secondary_*.csv` | Pesi e stabilità delle strategie ottimizzate, con eventuali errori del risolutore |
-| `robustness/` | Test su periodi successivi a quelli usati per stimare i modelli |
-| `extended_backtest/` | Storico esteso con strumenti sostitutivi e indicazione della fonte |
-| `crisis_simulation/` | Perdite e tempi di recupero su 5.000 scenari di crisi a cinque anni |
-| `images/` | Grafici e diagnostica interattiva della Vine Copula in HTML |
+| `primary_65_25_10_*.csv` | Portfolio value, weights and purchases over time for the reference allocation |
+| [historical_allocation_grid.csv](output_portfolio/historical_allocation_grid.csv) | Historical results for alternative allocations |
+| [vine_future_allocation_grid.csv](output_portfolio/vine_future_allocation_grid.csv) | Distribution of terminal wealth across 2,000 simulated 30-year paths |
+| `secondary_*.csv` | Portfolio weights, stability measures and any solver errors for the optimised strategies |
+| [robustness/](output_portfolio/robustness/) | Tests on periods following those used to fit the models |
+| [extended_backtest/](output_portfolio/extended_backtest/) | Longer historical series built with proxy instruments, including data sources |
+| [crisis_simulation/](output_portfolio/crisis_simulation/) | Losses and recovery times across 5,000 five-year crisis scenarios |
+| [images/](output_portfolio/images/) | Charts and interactive HTML diagnostics for the vine copula |
 
-## Come interpretare i risultati
+## Interpreting the results
 
-Il **TWR** misura la performance della strategia depurata dai versamenti. Lo **XIRR** tiene conto degli importi e delle date dei flussi di cassa. Il **PAC gap** misura quanto i pesi si discostano dall'obiettivo dopo gli acquisti.
+- **Time-weighted return (TWR)** measures strategy performance after removing the effect of contributions.
+- **XIRR** measures the annualised return from the investor’s perspective, accounting for the amount and timing of each cash flow.
+- **PAC gap** measures how far the portfolio weights deviate from their targets after each round of purchases.
 
-La Vine Copula modella la dipendenza tra gli asset. La simulazione a 30 anni tratta i rendimenti giornalieri successivi come indipendenti. Il test di crisi usa invece blocchi storici di 21 sedute e misura il recupero sul TWR, così i versamenti non anticipano artificialmente la data di recupero.
+The vine copula models dependence between asset returns. The 30-year simulation assumes that daily returns are independent from one day to the next. The crisis simulation uses historical blocks of 21 trading days and measures recovery using TWR so that new contributions cannot make the portfolio appear to recover sooner.
 
-Le simulazioni dipendono dai dati disponibili e dalle ipotesi del modello. Se mancano risultati di una strategia secondaria, consulta i file `*failures.csv` prima di valutarne la stabilità.
+Simulation results depend on the available data and model assumptions. If results are missing for a secondary strategy, check the `*failures.csv` files before assessing its stability.
