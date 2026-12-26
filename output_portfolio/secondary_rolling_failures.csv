@@ -1,0 +1,8 @@
+date,strategy,error
+2020-12-03,CVaR Risk Budgeting,"Solver 'CLARABEL' failed. Try another solver, or solve with solver_params=dict(verbose=True) for more information"
+2021-12-07,CVaR Risk Budgeting,"Solver 'CLARABEL' failed. Try another solver, or solve with solver_params=dict(verbose=True) for more information"
+2022-12-12,CVaR Risk Budgeting,"Solver 'CLARABEL' failed. Try another solver, or solve with solver_params=dict(verbose=True) for more information"
+2023-12-12,CVaR Risk Budgeting,"Solver 'CLARABEL' failed. Try another solver, or solve with solver_params=dict(verbose=True) for more information"
+2024-12-11,CVaR Risk Budgeting,"Solver 'CLARABEL' failed. Try another solver, or solve with solver_params=dict(verbose=True) for more information"
+2025-12-16,CVaR Risk Budgeting,"Solver 'CLARABEL' failed. Try another solver, or solve with solver_params=dict(verbose=True) for more information"
+2026-12-23,CVaR Risk Budgeting,"Solver 'CLARABEL' failed. Try another solver, or solve with solver_params=dict(verbose=True) for more information"

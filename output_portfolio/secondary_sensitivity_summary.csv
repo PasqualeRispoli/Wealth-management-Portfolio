@@ -1,0 +1,5 @@
+strategy,mean_weight_std_across_cases,max_distance_from_base,constraint_hit_rate,successful_cases,failed_cases
+CVaR Risk Budgeting,1.5837391789705013e-12,,1.0,2,8
+Max Sharpe,0.0988394886230262,0.3499983244157895,1.0,10,0
+Max Utility CVaR,0.11606462583160793,0.5505428601037128,1.0,10,0
+Min CVaR,0.11656831265686597,0.5529320564954426,1.0,10,0

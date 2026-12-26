@@ -1,0 +1,9 @@
+case,strategy,error
+base,CVaR Risk Budgeting,"Solver 'CLARABEL' failed. Try another solver, or solve with solver_params=dict(verbose=True) for more information"
+window_2y,CVaR Risk Budgeting,"Solver 'CLARABEL' failed. Try another solver, or solve with solver_params=dict(verbose=True) for more information"
+window_5y,CVaR Risk Budgeting,"Solver 'CLARABEL' failed. Try another solver, or solve with solver_params=dict(verbose=True) for more information"
+constraints_wide,CVaR Risk Budgeting,"Solver 'CLARABEL' failed. Try another solver, or solve with solver_params=dict(verbose=True) for more information"
+risk_aversion_1,CVaR Risk Budgeting,"Solver 'CLARABEL' failed. Try another solver, or solve with solver_params=dict(verbose=True) for more information"
+risk_aversion_10,CVaR Risk Budgeting,"Solver 'CLARABEL' failed. Try another solver, or solve with solver_params=dict(verbose=True) for more information"
+vine_seed_43,CVaR Risk Budgeting,"Solver 'CLARABEL' failed. Try another solver, or solve with solver_params=dict(verbose=True) for more information"
+vine_seed_44,CVaR Risk Budgeting,"Solver 'CLARABEL' failed. Try another solver, or solve with solver_params=dict(verbose=True) for more information"

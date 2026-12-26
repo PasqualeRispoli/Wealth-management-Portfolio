@@ -1,0 +1,7 @@
+,value
+block_days,21.0
+forced_crisis_days,63.0
+stress_quantile,0.1
+stress_block_cutoff,-0.02752946337336781
+available_blocks,4657.0
+stress_blocks,466.0

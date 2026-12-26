@@ -1,0 +1,10 @@
+# Python virtual environments
+myvenv/
+.venv/
+venv/
+.env/
+env/
+.virtualenv/
+virtualenv/
+.venv-*/
+venv-*/
